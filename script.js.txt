@@ -1,0 +1,37 @@
+let music = document.getElementById("music");
+
+function start() {
+  music.play();
+  alert("Happy Birthday Fatma 🎉💖");
+  confetti();
+}
+
+function toggleMusic() {
+  if (music.paused) music.play();
+  else music.pause();
+}
+
+function openImg(img) {
+  document.getElementById("modal").style.display = "block";
+  document.getElementById("modalImg").src = img.src;
+}
+
+function closeModal() {
+  document.getElementById("modal").style.display = "none";
+}
+
+function confetti() {
+  for (let i = 0; i < 50; i++) {
+    let c = document.createElement("div");
+    c.innerHTML = "🎉";
+    c.style.position = "fixed";
+    c.style.left = Math.random() * window.innerWidth + "px";
+    c.style.top = "-20px";
+    document.body.appendChild(c);
+
+    setTimeout(() => {
+      c.style.top = "100vh";
+      c.style.transition = "3s";
+    }, 100);
+  }
+}
